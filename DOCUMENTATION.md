@@ -2,7 +2,7 @@
 
 Pour chaque fonction : à quoi elle sert, comment le résultat est obtenu et d'où viennent les informations.
 Pour une vue d'ensemble, voir la [liste des fonctionnalités](FONCTIONNALITES.md).
-Pour installer et lancer le dashboard, voir le [README](README.md).
+Pour débuter, voir la [prise en main](GUIDE.md). Pour l'installation et le code, voir le [guide technique](TECHNIQUE.md).
 
 ## L'essentiel
 
@@ -41,6 +41,8 @@ Pour installer et lancer le dashboard, voir le [README](README.md).
 - **Fonctionne ainsi :** les deux trajets sont calculés séparément. La carte, le filtre et le tri retiennent **le plus long des deux**.
 
 ### Transports en commun
+
+![Temps de trajet vers La Défense](public/captures/trajet.webp)
 
 - **Sert à** estimer le temps de porte à porte depuis n'importe quel point de la région.
 - **Fonctionne ainsi :**
@@ -85,6 +87,8 @@ Pour installer et lancer le dashboard, voir le [README](README.md).
 Le temps affiché est la **moyenne des carrés situés à moins de 1,2 km de la mairie**. Si aucun n'est desservi, c'est la moyenne de la partie desservie de la commune. Un logement précis peut donc être nettement mieux ou moins bien placé.
 
 ### Fiabilité du trajet
+
+![Fiabilité du trajet depuis Sartrouville](public/captures/fiabilite.webp)
 
 - **Sert à** voir ce que vaut le trajet au quotidien, et pas seulement sur l'horaire officiel. Elle s'affiche dans la fiche d'une ville et dans l'analyse d'une adresse, en transports ou en vélo + train.
 
@@ -136,6 +140,8 @@ La surface retenue s'affiche pour chaque ville. Ces tailles sont un choix du das
 
 ### Bons compromis
 
+![Fenêtre des bons compromis](public/captures/compromis.webp)
+
 - **Sert à** trouver tout de suite des réglages équilibrés entre loyer, trajet et surface, sans jouer avec les curseurs. Il faut avoir indiqué un lieu de travail.
 - **Réglages conseillés :** le bouton « Trouver les bons compromis » propose jusqu'à quatre profils (équilibré, trajet court, loyer bas, plus d'espace). « Appliquer » règle les curseurs, la liste et la carte. Tu peux choisir avant une taille (F2, F3, F4 ou toutes) et les limites à ne pas dépasser. Tu n'as pas de surface à saisir. Les critères de secteur actifs sont pris en compte.
 - **Tableau :** il montre combien de villes s'ouvrent si tu montes ou baisses un peu le loyer et le trajet. Un clic applique la case.
@@ -150,6 +156,8 @@ La surface retenue s'affiche pour chaque ville. Ces tailles sont un choix du das
 - **Limite :** les notes sont un choix du dashboard, pas une norme. Les villes avec moins de 100 annonces relevées, ou moins d'un logement par mois dans ton budget, sont marquées « peu de choix » et classées après.
 
 ### Trouvabilité
+
+![Carte de la rareté des F2 à 1 000 euros maximum](public/captures/rarete.webp)
 
 - **Sert à** savoir si le logement cherché existe vraiment dans une ville. Elle est affichée à part et n'entre pas dans le score des bons compromis.
 - **Nombre par mois :** combien de logements de ton type se libèrent chaque mois, à la bonne surface et dans ton budget.
@@ -223,6 +231,8 @@ Les calculs derrière ces critères sont décrits dans [Cadre de vie](#4-cadre-d
 
 ## 3. Carte
 
+![Carte des loyers](public/captures/accueil.webp)
+
 | Vue | Ce qu'elle montre |
 |---|---|
 | **Loyers** | le prix moyen au m² de chaque commune |
@@ -272,6 +282,8 @@ Ces informations existent en carte et dans la fiche de chaque commune.
 
 ### Fiche
 
+![Fiche de Sartrouville](public/captures/fiche.webp)
+
 - **Loyer estimé, écart et fourchette :** l'écart compare la commune à la médiane des communes d'Île-de-France hors Paris. La fourchette est celle publiée par l'ANIL.
 - **Fiabilité :** la fiche indique le nombre d'annonces utilisées, ou précise que le loyer est estimé à partir de communes comparables. Seules 481 communes en F2 et 390 en F3 et F4 ont leur propre estimation.
 - **Trouvabilité et fiabilité du trajet :** voir [Trouvabilité](#trouvabilité) et [Fiabilité du trajet](#fiabilité-du-trajet).
@@ -288,10 +300,14 @@ Ces informations existent en carte et dans la fiche de chaque commune.
 
 ### Favoris et comparateur
 
+![Comparateur de trois villes](public/captures/comparateur.webp)
+
 - **Sert à** garder des communes et les comparer côte à côte. La meilleure valeur de chaque ligne est surlignée.
 - **Source :** les mêmes données que la fiche.
 
 ### Suivi d'annonces
+
+![Annonces suivies, exemples fictifs](public/captures/annonces.webp)
 
 - **Sert à** savoir si une annonce est chère pour son secteur, et où tu en es.
 - **Fonctionne ainsi :** tu saisis le loyer charges comprises, la surface et la commune. Le prix au m² est comparé à la moyenne officielle de la commune :
@@ -308,6 +324,8 @@ Ces informations existent en carte et dans la fiche de chaque commune.
 - **Limite :** l'avis sur le prix ne tient pas compte de l'état, de l'étage ni du quartier. Les petites surfaces sont souvent plus chères au m².
 
 ### Analyse d'une adresse
+
+![Analyse de l'adresse de la mairie de Houilles](public/captures/adresse.webp)
 
 - **Sert à** juger le quartier, et pas seulement la ville. Deux accès : « Analyser l'adresse » sur une annonce qui a une adresse, ou « Tester une adresse » sans rien enregistrer.
 
@@ -337,6 +355,8 @@ Ces informations existent en carte et dans la fiche de chaque commune.
 - **Limite :** testé uniquement sur des e-mails fictifs. Il n'a aucun accès à ta messagerie.
 
 ## 7. Partage, export et affichage
+
+![Mode sombre](public/captures/sombre.webp)
 
 - **Lien de partage :** contient tes filtres, tes lieux de travail et tes favoris, mais ni tes revenus ni tes annonces. Il ne s'ouvre que là où le dashboard tourne.
 - **Export CSV :** la liste filtrée, avec loyers, trajets et cadre de vie, lisible dans un tableur.

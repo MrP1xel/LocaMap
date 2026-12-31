@@ -10,10 +10,22 @@
 <p align="center">
   <a href="GUIDE.md">Prise en main</a> ·
   <a href="FONCTIONNALITES.md">Fonctionnalités</a> ·
-  <a href="DOCUMENTATION.md">Calculs et sources</a>
+  <a href="DOCUMENTATION.md">Calculs et sources</a> ·
+  <a href="TECHNIQUE.md">Guide technique</a>
 </p>
 
 ![Carte des loyers autour de La Défense](public/captures/accueil.webp)
+
+## Documentation
+
+| Document | Ce qu'on y trouve |
+|---|---|
+| **[Prise en main](GUIDE.md)** | utiliser Locamap étape par étape, avec des captures |
+| **[Fonctionnalités](FONCTIONNALITES.md)** | la liste complète, et où trouver chaque fonction |
+| **[Calculs et sources](DOCUMENTATION.md)** | comment chaque résultat est obtenu, d'où viennent les données, leurs limites |
+| **[Guide technique](TECHNIQUE.md)** | installation, organisation du code, données, tests et dépannage |
+
+Ces pages se lisent aussi dans le site, avec l'icône de livre.
 
 ## Ce que fait Locamap
 
@@ -72,14 +84,3 @@ IGN pour les adresses et la voiture, la Région Île-de-France et OpenStreetMap 
 ANIL, Île-de-France Mobilités, IGN, Insee, Institut Paris Region, SSMSI, Arcep, Ademe, DGAC, Bruitparif, Airparif, SNCF, ministère des Sports et loyerconforme.com.
 Fond de carte : OpenFreeMap, © OpenMapTiles, données © les contributeurs d'OpenStreetMap. Les liens vers chaque source sont dans la [documentation](DOCUMENTATION.md#8-sources).
 Ces données restent soumises aux licences de leurs producteurs.
-
-## Code
-
-| Fichier | Rôle |
-|---|---|
-| `src/main.js` | interface et carte |
-| `src/transit.js`, `src/worker.js` | calcul des trajets, en arrière-plan |
-| `src/model.js` | règles : loyers, budget, compromis, rareté |
-| `src/address.js` | analyse d'une adresse |
-| `src/scales.js` | couleurs des cartes |
-| `scripts/` | préparation de `public/data` |

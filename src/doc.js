@@ -1,10 +1,11 @@
-// Page de documentation : DOCUMENTATION.md par défaut, FONCTIONNALITES.md avec ?fonctions, GUIDE.md avec ?guide.
+// Page de documentation : DOCUMENTATION.md par défaut, FONCTIONNALITES.md avec ?fonctions, GUIDE.md avec ?guide, TECHNIQUE.md avec ?technique.
 import { marked } from 'marked';
 import details from '../DOCUMENTATION.md?raw';
 import features from '../FONCTIONNALITES.md?raw';
 import guide from '../GUIDE.md?raw';
+import tech from '../TECHNIQUE.md?raw';
 
-const q = new URLSearchParams(location.search), [text, link, title] = q.has('guide') ? [guide, 'to-guide', 'Prise en main'] : q.has('fonctions') ? [features, 'to-list', 'Fonctionnalités'] : [details, 'to-doc', 'Documentation'];
+const q = new URLSearchParams(location.search), [text, link, title] = q.has('guide') ? [guide, 'to-guide', 'Prise en main'] : q.has('technique') ? [tech, 'to-tech', 'Guide technique'] : q.has('fonctions') ? [features, 'to-list', 'Fonctionnalités'] : [details, 'to-doc', 'Documentation'];
 document.title = `${title} · Locamap`;
 document.getElementById(link).setAttribute('aria-current', 'page');
 
@@ -14,8 +15,8 @@ const setTheme = () => {
 };
 setTheme(); addEventListener('storage', setTheme);
 
-// Le sommaire est dans la colonne de gauche ; le renvoi au README n'a de sens que dans le projet.
-const md = text.replace(/^## Sommaire\n[\s\S]*?^---\n/m, '').replace(/^.*\]\(README\.md\).*\n/m, '');
+// Le sommaire est déjà dans la colonne de gauche.
+const md = text.replace(/^## Sommaire\n[\s\S]*?^---\n/m, '');
 const doc = document.getElementById('doc'), toc = document.getElementById('toc');
 doc.innerHTML = marked.parse(md);
 // mêmes ancres que GitHub, pour que les liens internes marchent aux deux endroits
@@ -24,6 +25,7 @@ for (const t of doc.querySelectorAll('table')) { const d = document.createElemen
 for (const a of doc.querySelectorAll('a[href^="DOCUMENTATION.md"]')) a.href = a.getAttribute('href').replace('DOCUMENTATION.md', '/documentation.html');
 for (const a of doc.querySelectorAll('a[href^="FONCTIONNALITES.md"]')) a.href = '/documentation.html?fonctions';
 for (const a of doc.querySelectorAll('a[href^="GUIDE.md"]')) a.href = '/documentation.html?guide';
+for (const a of doc.querySelectorAll('a[href^="TECHNIQUE.md"]')) a.href = '/documentation.html?technique';
 for (const i of doc.querySelectorAll('img[src^="public/"]')) i.src = i.getAttribute('src').slice(6);     // le dossier public est la racine du site
 for (const a of doc.querySelectorAll('a[href^="http"]')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
 
