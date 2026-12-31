@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locamap · Loyers et trajets en Île-de-France</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  <link rel="preload" href="/data/grid.json" as="fetch" crossorigin>
+  <link rel="preload" href="/data/communes.geojson" as="fetch" crossorigin>
+  <link rel="preload" href="/data/quality.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <aside class="panel" aria-label="Recherche">
+    <header class="brand">
+      <img class="logo" src="/logo-mark.png" width="36" height="36" alt="">
+      <h1>Locamap</h1>
+      <a class="icon" id="help" href="/documentation.html?guide" target="_blank" aria-label="Ouvrir la documentation" title="Ouvrir la documentation" data-i="BookOpen"></a>
+      <button class="icon" id="share" aria-label="Copier un lien vers cette recherche" title="Copier un lien vers cette recherche" data-i="Share2"></button>
+      <button class="icon" id="csv" aria-label="Exporter la liste en CSV" title="Exporter la liste en CSV" data-i="Download"></button>
+      <button class="icon" id="theme" aria-label="Changer de thème" title="Changer de thème" data-i="Moon"></button>
+    </header>
+    <nav class="tabs" id="tab" role="group" aria-label="Rubriques">
+      <button data-v="search">Recherche</button>
+      <button data-v="favs">Favoris <span id="nfav"></span></button>
+      <button data-v="ads">Annonces <span id="nads"></span></button>
+    </nav>
+
+    <div id="p-search">
+      <section class="block">
+        <h2 class="title">Lieu de travail</h2>
+        <div id="places"></div>
+        <button class="link" id="duo"></button>
+        <p id="status" class="note" role="status"></p>
+      </section>
+
+      <details class="block fold" id="f-time">
+        <summary><span data-i="Clock"></span><b>Horaires</b><em id="s-time"></em></summary>
+        <div class="seg" id="period" role="group" aria-label="Sens du trajet">
+          <button data-v="am">Aller</button><button data-v="pm">Retour</button>
+        </div>
+        <div class="range"><label for="hour" id="hour-l"></label><output id="hour-o" for="hour"></output>
+          <input id="hour" type="range" step="0.25"></div>
+        <label class="line"><span>Correspondances</span>
+          <select id="changes"><option value="">Sans limite</option><option value="2">2 au maximum</option><option value="1">1 au maximum</option><option value="0">Trajet direct</option></select></label>
+      </details>
+
+      <section class="block">
+        <h2 class="title">Logement</h2>
+        <div class="seg" id="type" role="group" aria-label="Type d'appartement">
+          <button data-v="2">F2</button><button data-v="3">F3</button><button data-v="4">F4</button>
+        </div>
+        <button class="btn alt" id="sweet" data-i="Target">Trouver les bons compromis</button>
+        <button class="link" id="gap" aria-pressed="false"></button>
+        <div class="range"><label for="surface">Surface</label><output id="surface-o" for="surface"></output>
+          <input id="surface" type="range" min="25" max="120" step="1"></div>
+        <label class="check"><input type="checkbox" id="auto">Surface automatique</label>
+        <p class="note" id="autonote"></p>
+        <div class="range"><label for="budget">Loyer maximum</label><output id="budget-o" for="budget"></output>
+          <input id="budget" type="range" min="500" max="3000" step="50"></div>
+        <div class="range"><label for="max">Trajet maximum</label><output id="max-o" for="max"></output>
+          <input id="max" type="range" min="10" max="120" step="5"></div>
+      </section>
+
+      <details class="block fold" id="f-money">
+        <summary><span data-i="Wallet"></span><b>Budget réel</b><em id="s-money"></em></summary>
+        <label class="line"><span id="inc0-l">Revenu net mensuel</span><span class="unit"><input id="inc0" type="number" min="0" max="50000" step="50" inputmode="numeric" placeholder="0"> €</span></label>
+        <label class="line" id="inc1-w"><span>Revenu net, 2<sup>e</sup> personne</span><span class="unit"><input id="inc1" type="number" min="0" max="50000" step="50" inputmode="numeric" placeholder="0"> €</span></label>
+        <label class="line"><span>Navigo remboursé</span>
+          <select id="employer"><option value="0">0 %</option><option value="50">50 %</option><option value="75">75 %</option><option value="100">100 %</option></select></label>
+        <label class="line"><span>Coût voiture au km</span><span class="unit"><input id="km" type="number" min="0" max="2" step="0.01" inputmode="decimal"> €</span></label>
+        <p class="note" id="advice"></p>
+        <button class="btn" id="apply"></button>
+      </details>
+
+      <details class="block fold" id="f-crit">
+        <summary><span data-i="SlidersHorizontal"></span><b>Critères de secteur</b><em id="s-crit"></em></summary>
+        <label class="line"><span>Gare sur la ligne</span><select id="c-line"><option value="">Toutes</option></select></label>
+        <div class="range"><label for="c-com">Commerces, écoles et santé</label><output id="c-com-o" for="c-com"></output>
+          <input id="c-com" type="range" min="0" max="100" step="10"></div>
+        <label class="line"><span>Offre dans mon budget</span><select id="c-find"><option value="0">Indifférent</option><option value="1">1 par mois au moins</option><option value="4">4 par mois au moins</option><option value="12">12 par mois au moins</option></select></label>
+        <label class="line"><span>Départs en pointe</span><select id="c-every"><option value="0">Indifférent</option><option value="10">Toutes les 10 min</option><option value="15">Toutes les 15 min</option><option value="20">Toutes les 20 min</option><option value="30">Toutes les 30 min</option></select></label>
+        <label class="check"><input type="checkbox" id="c-flood">Éviter les zones inondables</label>
+        <label class="check"><input type="checkbox" id="c-plane">Éviter le bruit des avions</label>
+        <label class="check"><input type="checkbox" id="c-expo">Éviter les cumuls de nuisances</label>
+        <label class="check"><input type="checkbox" id="c-fibre">Fibre presque partout (90 % et plus)</label>
+        <label class="check"><input type="checkbox" id="c-enc">Loyers encadrés uniquement</label>
+        <button class="link" id="c-reset">Effacer les critères</button>
+      </details>
+
+      <section class="results">
+        <div class="results-head">
+          <h2 id="count"></h2>
+          <label class="sort"><span class="sr">Trier par</span>
+            <select id="sort">
+              <option value="sweet">Loyer, trajet et surface</option><option value="mix">Loyer et trajet</option><option value="rent">Loyer le plus bas</option>
+              <option value="time">Trajet le plus court</option><option value="cost">Coût total le plus bas</option><option value="find">Le plus facile à trouver</option><option value="gap">F3 le plus avantageux</option><option value="name">Nom</option>
+            </select></label>
+        </div>
+        <p class="note gapnote" id="gapnote" hidden>Surcoût pour un F3 de 62 m² au lieu d’un F2 de 42 m². « ≈ » : estimation fragile, classée après les autres.</p>
+        <ol id="list" class="rows"></ol>
+      </section>
+    </div>
+
+    <div id="p-favs" hidden></div>
+    <div id="p-ads" hidden></div>
+  </aside>
+
+  <main>
+    <div id="map"></div>
+    <div class="top">
+      <div class="views seg" id="view" role="group" aria-label="Affichage de la carte">
+        <button data-v="rent" data-i="Euro">Loyers</button>
+        <button data-v="time" data-i="Clock">Trajet</button>
+        <button data-v="both" data-i="Layers">Superposés</button>
+        <button data-v="find" data-i="Search">Rareté</button>
+      </div>
+      <label class="pill"><span class="sr">Autre carte</span><select id="layer"><option value="">Autres cartes…</option></select></label>
+      <button class="pill" id="rail" aria-pressed="false" data-i="TrainFront">Lignes</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <article class="detail" id="detail" hidden></article>
+    <div class="tip" id="tip" hidden></div>
+  </main>
+  <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

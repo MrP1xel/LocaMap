@@ -1,0 +1,1 @@
+export default { build: { target: 'esnext', rollupOptions: { input: ['index.html', 'documentation.html'] }, chunkSizeWarningLimit: 1500 }, worker: { format: 'es' }, server: { port: 5173, strictPort: true }, preview: { port: 5173, strictPort: true } };

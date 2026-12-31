@@ -1,0 +1,24 @@
+{
+  "name": "locamap",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite build && vite preview",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "data": "bash scripts/fetch-data.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.1",
+    "lucide": "^1.98.0",
+    "maplibre-gl": "^6.23.1",
+    "marked": "^18.4.5"
+  },
+  "devDependencies": {
+    "mapshaper": "^0.8.40",
+    "vite": "^8.4.6"
+  }
+}
