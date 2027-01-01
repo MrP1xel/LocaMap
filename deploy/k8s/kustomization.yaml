@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: locamap
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/name: locamap
+# À adapter : l'adresse de ton registre et la version envoyée.
+images:
+  - name: locamap
+    newName: registry.example.com/locamap
+    newTag: "1.0.0"

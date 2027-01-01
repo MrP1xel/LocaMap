@@ -43,7 +43,7 @@ npm start
 
 `npm start` et `npm run dev` utilisent le même port : un seul des deux à la fois.
 
-**Mettre en ligne.** Le contenu de `dist` se dépose sur n'importe quel hébergement de fichiers. Le site doit être à la racine du domaine, car les adresses des données commencent par `/data`.
+**Mettre en ligne.** Le contenu de `dist` se dépose sur n'importe quel hébergement de fichiers. Le site doit être à la racine du domaine, car les adresses des données commencent par `/data`. Pour Docker et Kubernetes, voir [Déploiement](DEPLOIEMENT.md).
 
 ## Organisation du code
 
@@ -59,6 +59,7 @@ npm start
 | `documentation.html`, `src/doc.js`, `src/doc.css` | pages d'aide, générées depuis les fichiers `.md` |
 | `scripts/` | préparation des données |
 | `test/` | tests |
+| `Dockerfile`, `compose.yaml`, `deploy/` | conteneur et fichiers Kubernetes |
 
 ## Calcul des trajets
 

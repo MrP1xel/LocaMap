@@ -11,7 +11,8 @@
   <a href="GUIDE.md">Prise en main</a> ·
   <a href="FONCTIONNALITES.md">Fonctionnalités</a> ·
   <a href="DOCUMENTATION.md">Calculs et sources</a> ·
-  <a href="TECHNIQUE.md">Guide technique</a>
+  <a href="TECHNIQUE.md">Guide technique</a> ·
+  <a href="DEPLOIEMENT.md">Déploiement</a>
 </p>
 
 ![Carte des loyers autour de La Défense](public/captures/accueil.webp)
@@ -24,6 +25,7 @@
 | **[Fonctionnalités](FONCTIONNALITES.md)** | la liste complète, et où trouver chaque fonction |
 | **[Calculs et sources](DOCUMENTATION.md)** | comment chaque résultat est obtenu, d'où viennent les données, leurs limites |
 | **[Guide technique](TECHNIQUE.md)** | installation, organisation du code, données, tests et dépannage |
+| **[Déploiement](DEPLOIEMENT.md)** | mettre le site en ligne avec Docker ou Kubernetes |
 
 Ces pages se lisent aussi dans le site, avec l'icône de livre.
 
@@ -66,6 +68,14 @@ Ouvre ensuite http://localhost:5173. Les données sont dans le dépôt, donc rie
 | `npm run data` | retélécharge et régénère les données (environ 3 min, 500 Mo dans `.data-cache`) |
 
 `npm run data` demande aussi Python 3 avec numpy. Les horaires couvrent environ un mois : relance la commande de temps en temps.
+
+Avec Docker, sans installer Node.js :
+
+```bash
+docker build -t locamap:1.0.0 . && docker run -d --name locamap -p 8088:8080 locamap:1.0.0
+```
+
+Le site est alors sur http://localhost:8088. Les réglages conseillés et Kubernetes sont dans [Déploiement](DEPLOIEMENT.md).
 
 ## Limites
 

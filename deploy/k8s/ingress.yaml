@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: locamap
+spec:
+  # Sans cette ligne, le contrôleur par défaut du cluster est utilisé.
+  # ingressClassName: traefik
+  rules:
+    - host: locamap.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: locamap
+                port:
+                  name: http
+  # HTTPS, avec un certificat enregistré dans le secret « locamap-tls » :
+  # tls:
+  #   - hosts: [locamap.example.com]
+  #     secretName: locamap-tls

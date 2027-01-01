@@ -1,0 +1,15 @@
+.git
+.gitignore
+.claude
+.data-cache
+.dockerignore
+.env*
+node_modules
+dist
+assets
+scripts
+test
+Dockerfile
+compose.yaml
+deploy/k8s
+README.md
